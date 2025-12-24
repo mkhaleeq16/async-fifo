@@ -1,0 +1,10 @@
+1. Gray Code Conversion: Binary to Gray is: gray = binary ^ (binary >> 1). For Gray to Binary, XOR cascade from MSB down.
+
+2. Full Flag: Compare write gray pointer with synchronized read gray pointer, but invert the top 2 bits of the read pointer before comparison.
+
+3. Synchronizers: Always use at least 2 flip-flop stages when crossing clock domains to reduce metastability risk.
+
+4. Memory: Use separate always blocks for write (triggered by wr_clk) and read (triggered by rd_clk).
+
+5. Pointer Width: Use (ADDR_WIDTH+1) bits for pointers to distinguish between full and empty conditions.
+

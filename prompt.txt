@@ -1,0 +1,25 @@
+Code completion task:
+
+Complete the given partial SystemVerilog RTL code based on the specification /workdir/docs/Specification.md. The RTL code should be synthesizable.
+
+Implement an asynchronous FIFO buffer that safely transfers data between two independent clock domains. The FIFO must use Gray code for pointer synchronization to prevent metastability issues.
+
+Required Components:
+1. Dual-port memory array for data storage
+2. Write pointer logic (binary and Gray code conversion) in write clock domain
+3. Read pointer logic (binary and Gray code conversion) in read clock domain
+4. Two-stage synchronizers for crossing clock domains
+5. Full flag generation in write clock domain
+6. Empty flag generation in read clock domain
+7. Approximate count calculation in both domains
+
+Key Requirements:
+- Use Gray code to safely synchronize pointers across clock domains
+- Full detection: Write pointer is one full cycle ahead of synchronized read pointer
+- Empty detection: Read pointer equals synchronized write pointer
+- Both domains must have independent asynchronous active-low resets
+- FIFO depth is parameterized and must be a power of 2
+- No data corruption should occur during clock domain crossings
+
+**Important**: This environment uses Icarus Verilog for testing. Avoid using SystemVerilog Assertion (SVA) property/sequence syntax if adding assertions.
+
